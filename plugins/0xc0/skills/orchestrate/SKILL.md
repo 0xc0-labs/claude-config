@@ -191,6 +191,10 @@ and its questions. One the autopilot started has ended by then.
   in the issue: it should have loaded the spec and build skills at least.
   So is a change to a port, an entity or an HTTP operation, in a repo that
   enables `software-architecture`, without one of its skills listed.
+- **`Seen:`** (after `Done:`): what the session looked at drawn, for a
+  change to what a person sees. A report of a change to a screen with no
+  `Seen:` line is asked why, in the issue, as a Feature with `Skills: none`
+  is.
 - **A question for the operator** goes to the operator, verbatim.
 - **A question about the contract** is answered **in the issue**, as a
   comment. A session still open (`ListAgents`) is told by message to look
@@ -277,6 +281,12 @@ repo already has (Shared code, below).
   gh pr ready <pr> -R 0xc0-labs/<repo> --undo
   gh project item-edit 1 --owner 0xc0-labs --url <issue-url> --field Status --value Ready
   ```
+
+For a PR that changes a screen, the orchestrator also looks at the
+branch's screen drawn before the PR merges: served by the repo's preview
+from a copy of the branch outside the repo (it edits no file there). A
+finding goes back as any other. Looking at staging after the merge stays,
+as the last check.
 
 No finding: the PR stays ready, for the operator to merge in the order
 step 7 checks.
